@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>analysis - Gscodec_studio</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "analysis";
+        var mkdocs_page_input_path = "analyze.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Gscodec_studio
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">index</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Preparation/">Preparation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Training_with_Compress_on_Simulation/">Training with Compression Simulation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Post_Training_Compression/">Post_Training_Compression</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fracture/">structure</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ai/">ai</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../code/">code</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test/">test</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">analysis</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#static">static</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#_2">设置</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#1million001">1million,0.01</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#1m0002">1m,0.002</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#1m0006">1m,0.006</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#049m001">0.49m,0.01</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#049m0002">0.49m,0.002</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#049m0006">0.49m,0.006</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#visualization">visualization分析</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#1million001_1">消融实验（均取 1million，损失系数0.01）</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#gaussian">熵约束采用Gaussian</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#gradient">Gradient掩膜</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#ste">STE量化</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#_3">分析</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quant/">quant</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Gscodec_studio</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">analysis</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="_1">实验分析</h1>
+<h2 id="static">static</h2>
+<h3 id="_2">设置</h3>
+<p>MCMC策略<br />
+CAP_MAX设置0.49 million和1m
+RD_LAMBDA设置0.01,0.02,0.006</p>
+<h4 id="1million001">1million,0.01</h4>
+<p>val:        {"psnr": 22.206890106201172, "ssim": 0.8125993013381958, "lpips": 0.2139376848936081, "ellipse_time": 0.02931194556386847, "num_GS": 1000000}<br />
+com:        {"psnr": 21.992305755615234, "ssim": 0.8044631481170654, "lpips": 0.22204992175102234, "ellipse_time": 0.011232714903982062, "num_GS": 719104}  </p>
+<h4 id="1m0002">1m,0.002</h4>
+<p>val:        {"psnr": 22.537639617919922, "ssim": 0.8261762857437134, "lpips": 0.190360426902771, "ellipse_time": 0.030631435544867264, "num_GS": 1000000}<br />
+com:        {"psnr": 22.351030349731445, "ssim": 0.8196945190429688, "lpips": 0.19736841320991516, "ellipse_time": 0.014062969308150442, "num_GS": 820836}  </p>
+<h4 id="1m0006">1m,0.006</h4>
+<p>val:        {"psnr": 22.203022003173828, "ssim": 0.8221429586410522, "lpips": 0.19944491982460022, "ellipse_time": 0.0326153039932251, "num_GS": 1000000}<br />
+com:        {"psnr": 22.010587692260742, "ssim": 0.8153097629547119, "lpips": 0.20655596256256104, "ellipse_time": 0.01214342995693809, "num_GS": 732736}  </p>
+<h4 id="049m001">0.49m,0.01</h4>
+<p>val:        {"psnr": 21.889707565307617, "ssim": 0.7962260842323303, "lpips": 0.24370071291923523, "ellipse_time": 0.023082369252255087, "num_GS": 490000}<br />
+com:        {"psnr": 21.709732055664062, "ssim": 0.7895650267601013, "lpips": 0.24977736175060272, "ellipse_time": 0.0076138534043964584, "num_GS": 363609}  </p>
+<h4 id="049m0002">0.49m,0.002</h4>
+<p>val:        {"psnr": 22.196765899658203, "ssim": 0.8131235837936401, "lpips": 0.21905244886875153, "ellipse_time": 0.032004168159083315, "num_GS": 490000}<br />
+com:        {"psnr": 22.006954193115234, "ssim": 0.8076325058937073, "lpips": 0.22425034642219543, "ellipse_time": 0.00953503031479685, "num_GS": 421201}  </p>
+<h4 id="049m0006">0.49m,0.006</h4>
+<p>val:        {"psnr": 22.150245666503906, "ssim": 0.806647777557373, "lpips": 0.22852744162082672, "ellipse_time": 0.030809760093688965, "num_GS": 490000}<br />
+com:        {"psnr": 21.9560546875, "ssim": 0.8006393909454346, "lpips": 0.23443569242954254, "ellipse_time": 0.008233151937785902, "num_GS": 375769}  </p>
+<p>压缩后psnr，ssim减小并不多，时间减少一倍以上</p>
+<h3 id="visualization">visualization分析</h3>
+<p>means量化前后变换比较小<br />
+opacities前后范围缩减，峰值突出<br />
+quats范围集中<br />
+quats，scales，sh0，在取值范围上变化幅度相近，应该是与熵约束相关，在代码中仅对这三个进行了熵约束
+shN在数量上消减最明显，是因为选择了掩膜筛选<br />
+这些属性整体上均保持原有趋势  </p>
+<h3 id="1million001_1">消融实验（均取 1million，损失系数0.01）</h3>
+<p>最佳选取（对照）
+val:        {"psnr": 22.206890106201172, "ssim": 0.8125993013381958, "lpips": 0.2139376848936081, "ellipse_time": 0.02931194556386847, "num_GS": 1000000}  <br />
+com:        {"psnr": 21.992305755615234, "ssim": 0.8044631481170654, "lpips": 0.22204992175102234, "ellipse_time": 0.011232714903982062, "num_GS": 719104} <br />
+psnr:0.990337037309  </p>
+<h4 id="gaussian">熵约束采用Gaussian</h4>
+<p>val:        {"psnr": 22.400054931640625, "ssim": 0.8114833831787109, "lpips": 0.2150217443704605, "ellipse_time": 0.03059172002892745, "num_GS": 1000000}<br />
+com:        {"psnr": 22.1384220123291, "ssim": 0.8001943826675415, "lpips": 0.2274436503648758, "ellipse_time": 0.012074696390252364, "num_GS": 725904}<br />
+psnr:0.988319987602</p>
+<h4 id="gradient">Gradient掩膜</h4>
+<p>val:        {"psnr": 22.173580169677734, "ssim": 0.812720775604248, "lpips": 0.21495221555233002, "ellipse_time": 0.02932522798839368, "num_GS": 1000000}<br />
+com:        {"psnr": 21.998807907104492, "ssim": 0.8065625429153442, "lpips": 0.22099396586418152, "ellipse_time": 0.011803030967712402, "num_GS": 727609}<br />
+psnr:0.992117995324  </p>
+<h4 id="ste">STE量化</h4>
+<p>在项目中，对量化方式的修改无效<br />
+在CompressionSimulation调用中，并没有对量化使用或初始化  </p>
+<pre><code class="language-python">self.compression_sim_method = CompressionSimulation(cfg.entropy_model_opt,
+                                                                cfg.entropy_model_type,
+                                                                cfg.entropy_steps,
+                                                                self.device,
+                                                                cfg.shN_ada_mask_opt,
+                                                                cfg.ada_mask_steps,
+                                                                cfg.shN_ada_mask_strategy,
+                                                                cap_max=cap_max, )
+</code></pre>
+<h4 id="_3">分析</h4>
+<p>可见做实验时，我使用高斯熵约束时候，有原始splats质量高于之前做的Factorized约束实验，采用压缩前后psnr的比例进行对比，对照组的更优  </p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../test/" class="btn btn-neutral float-left" title="test"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../quant/" class="btn btn-neutral float-right" title="quant">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../test/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../quant/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
