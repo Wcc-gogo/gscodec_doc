@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>test - Gscodec_studio</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "test";
+        var mkdocs_page_input_path = "test.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Gscodec_studio
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">index</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Preparation/">Preparation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Training_with_Compress_on_Simulation/">Training with Compression Simulation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Post_Training_Compression/">Post_Training_Compression</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fracture/">structure</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ai/">ai</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../code/">code</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">test</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#climain">初始化数据，执行cli（）执行main</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#runner">初始化Runner，初始化文件夹</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#selfparser-parserclomappy">初始化点云数据self.parser = Parser（clomap.py）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#8valsettrainsetvalsetpsnrssimlpips">按照每8张加入valset，创建训练集trainset和测试集valset，用于PSNR/SSIM/LPIPS</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#gaussion-splatsoptimizer">创建gaussion splats，以及optimizer优化器</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#gs">gs约束</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_1">压缩模拟初始化</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">是否选择学习相机位姿微调，给相机加随机扰动，颜色代偿，给双边网格做修正</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ssimpsnrlpipsnet_typealex">设置ssim，psnr，lpips（net_type="alex"）</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#train">Train</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#1cfgyml">1.记录cfg到.yml</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#2mask">2.获取数据并去，外参，内参，mask等</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#3splatsbit">3.压缩模拟得到splats，估计bit值（用于熵约束）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#4rasterize_splats">4.rasterize_splats前向渲染</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#5step_pre_backward">5.step_pre_backward空操作</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#6loss">6.loss</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#backward">写监控日志，计算backward</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_3">更新参数</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_4">熵约束</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#sh">对高阶sh掩膜</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../analyze/">analysis</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quant/">quant</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Gscodec_studio</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">test</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="code-debug">code Debug</h1>
+<h2 id="climain">初始化数据，执行cli（）执行main</h2>
+<h2 id="runner">初始化Runner，初始化文件夹</h2>
+<h3 id="selfparser-parserclomappy">初始化点云数据self.parser = Parser（clomap.py）</h3>
+<p>1.图片索引点云坐标 <br />
+2.相机，点云变换坐标系<br />
+3.整理参数</p>
+<pre><code class="language-python">self.image_names = image_names
+self.image_paths = image_paths
+self.camtoworlds = camtoworlds
+self.camera_ids = camera_ids
+self.Ks_dict = Ks_dict
+self.params_dict = params_dict
+self.imsize_dict = imsize_dict
+self.mask_dict = mask_dict
+self.points = points
+self.points_err = points_err
+self.points_rgb = points_rgb
+self.point_indices = point_indices
+self.transform = transform
+</code></pre>
+<p>4.相机去畸变</p>
+<h3 id="8valsettrainsetvalsetpsnrssimlpips">按照每8张加入valset，创建训练集trainset和测试集valset，用于PSNR/SSIM/LPIPS</h3>
+<h2 id="gaussion-splatsoptimizer">创建gaussion splats，以及optimizer优化器</h2>
+<p>1.从点云的points，rgbs初始化
+2.knn决定splats的尺度，疏密
+3.根据GPU分配训练切片
+4.指定训练参数</p>
+<pre><code class="language-python">params = [
+    (&quot;means&quot;, torch.nn.Parameter(points), 1.6e-4 * scene_scale),
+    (&quot;scales&quot;, torch.nn.Parameter(scales), 5e-3),
+    (&quot;quats&quot;, torch.nn.Parameter(quats), 1e-3),
+    (&quot;opacities&quot;, torch.nn.Parameter(opacities), 5e-2),
+]
+</code></pre>
+<p>5.创建optimizer。torch.optim.Adam
+共182686个gsplat</p>
+<h2 id="gs">gs约束</h2>
+<p>对gs进行增删，重新部署。self.strategy_state = self.cfg.strategy.initialize_state()  </p>
+<h2 id="_1">压缩模拟初始化</h2>
+<p>1.选择压缩参数<br />
+config中默认的是entropy_model_type: Literal["factorized_model", "gaussian_model"] = "factorized_model"<br />
+因此熵模型均为Entropy_factorized_optimized_refactor<br />
+2.熵约束的参数混合步数<br />
+{'means': -1, 'opacities': 10000, 'quats': 10000, 'scales': 10000, 'sh0': 20000, 'shN': 10000}//为什么设置这样的数据@@<br />
+3.scales，quants，sh0设置概率估计器，Entropy_gaussian为学习率5e-3,其他三个是1e-4<br />
+对应两种**[概率估计器] <br />
+4.设置schedulers<br />
+gaussian 熵模型有 ExponentialLR对学习率进行调整，衰减系数gamma=0.01 ** (1.0 / (30000 - entropy_steps[k]))<br />
+factorized暂五  <br />
+5.设置mask，也需要更新。我设置gs上限是1000_000<br />
+项目中只设置了可学习掩码，gradient没有，pass了</p>
+<h2 id="_2">是否选择学习相机位姿微调，给相机加随机扰动，颜色代偿，给双边网格做修正</h2>
+<h2 id="ssimpsnrlpipsnet_typealex">设置ssim，psnr，lpips（net_type="alex"）</h2>
+<h2 id="train">Train</h2>
+<h3 id="1cfgyml">1.记录cfg到.yml</h3>
+<h3 id="2mask">2.获取数据并去，外参，内参，mask等</h3>
+<h3 id="3splatsbit">3.压缩模拟得到splats，估计bit值（用于熵约束）</h3>
+<pre><code>1.依次对opacities，means，scales，sh0，shN，使用fake_quantize_ste进行量化
+</code></pre>
+<h3 id="4rasterize_splats">4.rasterize_splats前向渲染</h3>
+<pre><code>1.取压缩模拟后参数  
+2.将scales进行指数转化，opacities 变至0-1
+3.rasterization进行渲染
+</code></pre>
+<h3 id="5step_pre_backward">5.step_pre_backward空操作</h3>
+<h3 id="6loss">6.loss</h3>
+<p>渲染的colors和原始pixels
+ssim结构性损失</p>
+<pre><code class="language-python">                l1loss = F.l1_loss(colors, pixels)
+                ssimloss = 1.0 - fused_ssim(
+                    colors.permute(0, 3, 1, 2), pixels.permute(0, 3, 1, 2), padding=&quot;valid&quot;
+                )
+                loss = l1loss * (1.0 - cfg.ssim_lambda) + ssimloss * cfg.ssim_lambda
+</code></pre>
+<h3 id="backward">写监控日志，计算backward</h3>
+<h3 id="_3">更新参数</h3>
+<p>optimizers.values的6个
+更新学习率schedulers</p>
+<h3 id="_4">熵约束</h3>
+<p>缩放，quents，sh0</p>
+<h3 id="sh">对高阶sh掩膜</h3>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../code/" class="btn btn-neutral float-left" title="code"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../analyze/" class="btn btn-neutral float-right" title="analysis">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../code/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../analyze/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

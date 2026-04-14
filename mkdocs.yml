@@ -1,0 +1,13 @@
+site_name: Gscodec_studio
+nav:
+    - index: index.md
+    - Preparation: Preparation.md
+    - Training with Compression Simulation: Training_with_Compress_on_Simulation.md
+    - Post_Training_Compression: Post_Training_Compression.md
+    - structure: fracture.md
+    - ai: ai.md
+    - code: code.md
+    - test: test.md
+    - analysis: analyze.md
+    - quant: quant/index.md
+theme: readthedocs

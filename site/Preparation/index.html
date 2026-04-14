@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Preparation - Gscodec_studio</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Preparation";
+        var mkdocs_page_input_path = "Preparation.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Gscodec_studio
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">index</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Preparation</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_get_rel_path-1">_get_rel_path 1</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#parser">对象Parser</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#_2">主要过程 位置</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_3">主要属性</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">与原项目对比</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#main">main函数</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Training_with_Compress_on_Simulation/">Training with Compression Simulation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Post_Training_Compression/">Post_Training_Compression</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fracture/">structure</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ai/">ai</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../code/">code</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test/">test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../analyze/">analysis</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quant/">quant</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Gscodec_studio</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Preparation</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="_1">代码功能解析</h1>
+<h2 id="_get_rel_path-1">_get_rel_path 1</h2>
+<p>得到相对路径的列表  </p>
+<h2 id="parser">对象<strong>Parser</strong></h2>
+<h3 id="_2">主要过程 <a href="https://github.com/JasonLSC/GSCodec_Studio/blob/main/examples/datasets/colmap.py" title="https://github.com/JasonLSC/GSCodec_Studio/blob/main/examples/datasets/colmap.py">位置</a></h3>
+<p>1.加载colmap参数<br />
+2.图像路径处理<br />
+3.加载掩码<br />
+4.场景归一化<br />
+5.图像尺寸和内参归一化<br />
+6.图像去畸变<br />
+7.场景尺度估算  </p>
+<h3 id="_3">主要属性</h3>
+<p>image_names：按文件名排序的图像名列表（List[str]）<br />
+image_paths：对应的图像完整路径（List[str]）<br />
+camtoworlds：相机到世界的变换矩阵，形状 (N, 4, 4)，N 为图像数<br />
+camera_ids：每个图像对应的 COLMAP 相机 ID（List[int]）<br />
+Ks_dict：相机内参矩阵字典，键为相机 ID，值为 3x3 矩阵<br />
+params_dict：畸变参数字典<br />
+imsize_dict：图像尺寸字典，键为相机 ID，值为 (width, height)<br />
+mask_dict：掩码字典（本版本中可能未使用，初始化为 None）<br />
+points：点云坐标，形状 (P, 3)<br />
+points_err：点云重投影误差，形状 (P,)<br />
+points_rgb：点云颜色，形状 (P, 3)<br />
+point_indices：字典，键为图像名，值为该图像观测到的点云索引数组<br />
+transform：若 normalize=True，则为应用的总变换矩阵 (4,4)，否则为单位矩阵<br />
+object_mask_paths：若提供了 mask_dir，则为掩码文件路径列表，否则为 None<br />
+scene_scale：场景尺度（最大相机距离）  </p>
+<h2 id="_4">与<a href="https://github.com/nerfstudio-project/gsplat/blob/main/examples/datasets/colmap.py" title="https://github.com/nerfstudio-project/gsplat/blob/main/examples/datasets/colmap.py">原项目对比</a></h2>
+<p>引入object_mask_paths属性支持物体级掩膜  </p>
+<h2 id="main">main函数</h2>
+<p><strong>用于验证Paraser类，Dateset类的功能，生成点云投影视频</strong><br />
+argparse 解析参数<br />
+    ↓<br />
+Parser 加载 COLMAP 稀疏重建数据<br />
+    ↓<br />
+Dataset 构建训练集（启用深度加载）<br />
+    ↓<br />
+遍历每张图，把 3D 点投影到图上画红点<br />
+    ↓<br />
+用 imageio 写成 points.mp4 视频  </p>
+<pre><code class="language-python">def __init__(
+    self,
+    data_dir: str,
+    factor: int = 1,
+    normalize: bool = False,
+    test_every: int = 8,
+    mask_dir: Optional[str] = None
+):
+</code></pre>
+<ul>
+<li><strong>data_dir</strong>: 数据集所在的目录路径。</li>
+<li><strong>factor</strong>: 缩放因子。</li>
+<li><strong>normalize</strong>: 是否进行归一化。</li>
+<li><strong>test_every</strong>: 每隔多少个样本进行一次测试。</li>
+<li><strong>mask_dir</strong>: 掩码所在的目录路径。</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="index"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../Training_with_Compress_on_Simulation/" class="btn btn-neutral float-right" title="Training with Compression Simulation">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../Training_with_Compress_on_Simulation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
